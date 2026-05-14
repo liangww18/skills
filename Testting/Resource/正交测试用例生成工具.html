@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="正交实验,正交试验,正交表,正交试验设计">
+    <title>正交测试用例生成工具</title>
+    <style>
+        /* Element Plus CSS 内联版本 */
+        :root{--el-color-primary:#409eff;--el-color-success:#67c23a;--el-color-warning:#e6a23c;--el-color-danger:#f56c6c;--el-color-info:#909399;--el-color-white:#fff;--el-color-black:#000;--el-color-primary-light-3:#79bbff;--el-color-primary-light-5:#a0cfff;--el-color-primary-light-7:#c6e2ff;--el-color-primary-light-8:#d9ecff;--el-color-primary-light-9:#ecf5ff;--el-color-primary-dark-2:#337ecc;--el-bg-color:#fff;--el-bg-color-page:#f2f3f5;--el-bg-color-overlay:#fff;--el-text-color-primary:#303133;--el-text-color-regular:#606266;--el-text-color-secondary:#909399;--el-text-color-placeholder:#c0c4cc;--el-text-color-disabled:#c0c4cc;--el-border-color-base:#dcdfe6;--el-border-color-light:#e4e7ed;--el-border-color-lighter:#ebeef5;--el-border-color-extra-light:#f2f6fc;--el-border-color-dark:#d4d7de;--el-border-color-darker:#cdd0d6;--el-fill-color:#f5f7fa;--el-fill-color-light:#f5f7fa;--el-fill-color-lighter:#fafafa;--el-fill-color-extra-light:#fafafa;--el-fill-color-dark:#ebeef5;--el-fill-color-darker:#e4e7ed;--el-fill-color-blank:#fff;--el-box-shadow:0 2px 4px rgba(0,0,0,.12),0 0 6px rgba(0,0,0,.04);--el-box-shadow-light:0 2px 12px 0 rgba(0,0,0,.1);--el-box-shadow-lighter:0 0 6px rgba(0,0,0,.04);--el-box-shadow-dark:0 2px 4px rgba(0,0,0,.12),0 0 6px rgba(0,0,0,.08);--el-font-size-extra-large:20px;--el-font-size-large:18px;--el-font-size-medium:14px;--el-font-size-base:14px;--el-font-size-small:13px;--el-font-size-extra-small:12px;--el-font-family:"Helvetica Neue",Helvetica,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","微软雅黑",Arial,sans-serif;--el-font-line-height-primary:24px;--el-font-line-height-secondary:22px}.el-message-box{display:inline-block;width:420px;padding-bottom:10px;vertical-align:middle;background-color:#fff;border-radius:4px;border:1px solid #ebebeb;font-size:18px;overflow:hidden;-webkit-backface-visibility:hidden}.el-message-box__header{position:relative;padding:15px 15px 10px}.el-message-box__title{font-size:18px;color:#303133;float:left}.el-message-box__close{color:#909399;border:none;cursor:pointer;background:0 0;font-size:14px;position:absolute;right:15px;top:15px}.el-message-box__close:hover{color:#409eff}.el-message-box__content{position:relative;padding:10px 15px 15px;color:#606266;font-size:14px}.el-message-box__input{padding-top:15px}.el-message-box__input input{border:1px solid #dcdfe6;padding:5px 10px;border-radius:4px;width:100%;font-size:14px}.el-message-box__input input:focus{border-color:#409eff;outline:0}.el-message-box__message{margin:0}.el-message-box__errormsg{color:#f56c6c;font-size:12px;min-height:18px;margin-top:2px}.el-message-box__btns{padding:5px 15px 0;text-align:right}.el-button{display:inline-block;line-height:1;white-space:nowrap;cursor:pointer;background:#fff;border:1px solid #dcdfe6;color:#606266;text-align:center;box-sizing:border-box;outline:0;margin:0;padding:10px 20px;font-size:14px;border-radius:4px}.el-button:hover,.el-button:focus{color:#409eff;border-color:#c6e2ff;background-color:#ecf5ff}.el-button:active{color:#3a8ee6;border-color:#3a8ee6;outline:0}.el-button--primary{color:#fff;background-color:#409eff;border-color:#409eff}.el-button--primary:hover,.el-button--primary:focus{background:#66b1ff;border-color:#66b1ff;color:#fff}.el-button--primary:active{background:#3a8ee6;border-color:#3a8ee6;color:#fff;outline:0}.el-button--primary.is-disabled,.el-button--primary.is-disabled:hover,.el-button--primary.is-disabled:focus,.el-button--primary.is-disabled:active{background:#a0cfff;border-color:#a0cfff;color:#fff}.el-button--default.is-disabled,.el-button--default.is-disabled:hover,.el-button--default.is-disabled:focus,.el-button--default.is-disabled:active{color:#c0c4cc;border-color:#ebeef5;background-color:#fff}.el-button--text{padding:2px 0;background:0 0;border:none;color:#409eff;text-decoration:none}.el-button--text:hover{color:#66b1ff;text-decoration:underline}.el-icon{display:inline-flex;justify-content:center;align-items:center}.el-tabs{--el-tabs-header-height:40px}.el-tabs__header{position:relative;margin:0 0 15px}.el-tabs__nav-wrap{overflow:hidden;position:relative}.el-tabs__nav-scroll{overflow:hidden}.el-tabs__nav{position:relative;float:left;border:0;display:flex}.el-tabs__item{box-sizing:border-box;display:flex;align-items:center;height:40px;line-height:40px;padding:0 24px;font-size:14px;color:#909399;background:0 0;cursor:pointer;border:1px solid transparent;margin:0}.el-tabs__item:hover{color:#409eff}.el-tabs__item.is-active{color:#409eff}.el-tabs__active-bar{position:absolute;border:none;background-color:#409eff}.el-tabs__content{overflow:hidden}.el-tabs--top .el-tabs__active-bar{top:0}.el-tabs--top .el-tabs__item.is-top:nth-child(2){padding-left:0}.el-tabs--border-card{background:#fff;border:1px solid #dcdfe6;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.12),0 0 6px rgba(0,0,0,.04)}.el-tabs--border-card>.el-tabs__header{background:#f5f7fa;margin:0}.el-tabs--border-card .el-tabs__item{transition:all .3s cubic-bezier(.645,.045,.355,1);border:1px solid transparent;margin:-1px -1px 0;font-size:13px;color:#909399;background:#fff}.el-tabs--border-card .el-tabs__item:hover{color:#409eff}.el-tabs--border-card .el-tabs__item.is-active{color:#409eff;background:#fff;border-right-color:#dcdfe6;border-left-color:#dcdfe6}.el-tabs--border-card>.el-tabs__header .el-tabs__item:first-child{border-left-color:#dcdfe6}.el-tab-pane{color:#606266;font-size:14px}.el-checkbox{display:inline-flex;align-items:center;cursor:pointer}.el-checkbox__input{display:inline-flex;justify-content:center;align-items:center;position:relative;cursor:pointer;margin-right:8px}.el-checkbox__inner{width:14px;height:14px;border-radius:2px;border:1px solid #dcdfe6;background-color:#fff;transition:all .3s;box-sizing:border-box}.el-checkbox__input.is-checked .el-checkbox__inner{background-color:#409eff;border-color:#409eff}.el-checkbox__input.is-checked .el-checkbox__inner::after{box-sizing:content-box;content:'';position:absolute;left:4px;top:1px;width:3px;border:1px solid #fff;border-left:0;border-top:0;transform:rotate(45deg) scaleY(1);height:8px;transform:rotate(45deg) scaleY(0)}.el-checkbox__original{opacity:0;outline:0;position:absolute;margin:0;width:0;height:0}.el-checkbox__label{display:inline-block;padding-left:8px;font-size:14px;color:#606266}.el-input{position:relative;font-size:14px;display:inline-block;width:100%}.el-input__inner{appearance:none;background-color:#fff;background-image:none;border-radius:4px;border:1px solid #dcdfe6;box-sizing:border-box;color:#606266;display:inline-block;font-size:inherit;height:32px;line-height:32px;outline:0;padding:0 15px;transition:border-color .2s cubic-bezier(.645,.045,.355,1);width:100%}.el-input__inner:focus{border-color:#409eff;outline:0}.el-input__inner::placeholder{color:#c0c4cc}.el-message{background:#edf2fc;border-radius:4px;position:fixed;left:50%;top:20px;transform:translateX(-50%);min-width:380px;border:1px solid #e4e4e7;padding:15px 15px 15px 20px;display:flex;align-items:center;z-index:9999}.el-message--success{background:#f0f9eb;border-color:#e1f3d8}.el-message--warning{background:#fdf6ec;border-color:#faecd8}.el-message--error{background:#fef0f0;border-color:#fde2e2}.el-message__content{font-size:14px;color:#606266;padding:0 8px}.el-message__icon{font-size:16px;margin-right:8px}.el-message.is-closable .el-message__content{padding-right:16px}.el-message__closeBtn{position:absolute;right:15px;top:50%;transform:translateY(-50%);cursor:pointer;color:#c0c4cc;font-size:16px}.el-message__closeBtn:hover{color:#909399}
+        
+        /* 自定义样式 */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --theme: #409eff;
+            --theme-success: #67c23a;
+            --theme-danger: #f56c6c;
+            --theme-info: #909399;
+            --theme-wrning: #e6a23c;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+        
+        body {
+            width: 100vw;
+            overflow-x: hidden;
+            background-color: #f4f8fb;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        .tool-container {
+            position: relative;
+            padding: 32px;
+            margin-top: 60px;
+            margin-bottom: 50px;
+            box-shadow: 8px 14px 38px rgba(39,44,49,.06), 1px 3px 8px rgba(39,44,49,.03);
+            background-color: #fff;
+            border: none;
+            border-radius: 8px;
+            max-width: 90%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .tool-container .tool-title {
+            position: absolute;
+            left: 30px;
+            top: -18px;
+            padding: 8px 15px;
+            font-weight: 700;
+            background-color: var(--theme);
+            color: #fff;
+            box-shadow: 0 8px 10px rgba(36,159,253,.30196);
+            border-radius: 8px;
+            font-size: 17px;
+        }
+        
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: auto;
+            min-width: 100%;
+        }
+        
+        table * {
+            color: #606266;
+            text-align: center;
+            font-size: 13px;
+        }
+        
+        table tr td {
+            box-sizing: border-box;
+            min-width: 120px;
+            height: 38px;
+            line-height: 38px;
+            border-left: 1px solid #ebeef5;
+            border-top: 1px solid #ebeef5;
+            padding: 0 5px;
+            position: relative;
+        }
+        
+        table tr td div {
+            width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        table tr td .fixed-label {
+            position: absolute;
+            width: 120px;
+            background-color: #fff;
+            left: 0;
+            z-index: 10;
+            border-left: 1px solid #ebeef5;
+            font-weight: bold;
+        }
+        
+        table tr td:first-child,
+        table tr td:last-child {
+            border-right: 1px solid #ebeef5;
+        }
+        
+        table tr td:nth-child(2) {
+            border-left: none;
+        }
+        
+        table tr td input {
+            border: none;
+            outline: none;
+            box-sizing: border-box;
+            background: transparent;
+            width: 100%;
+            height: 30px;
+            text-align: center;
+            font-size: 13px;
+        }
+        
+        table tr td input::placeholder {
+            color: #c0c4cc;
+        }
+        
+        table tr td input:focus {
+            background-color: #f5f7fa;
+        }
+        
+        .el-icon-plus {
+            cursor: pointer;
+            color: var(--theme);
+            font-weight: bold;
+            font-style: normal;
+        }
+        
+        .el-icon-plus:hover {
+            color: var(--theme-success);
+        }
+        
+        .el-icon-close {
+            cursor: pointer;
+            color: var(--theme-danger);
+            font-weight: bold;
+            font-style: normal;
+        }
+        
+        .el-icon-close:hover {
+            color: #c45656;
+        }
+        
+        .footer {
+            font-weight: 200;
+            font-size: 14px;
+            padding: 31px 0 18px;
+            clear: both;
+            text-align: center;
+            color: #666;
+            background-color: #eee;
+            white-space: nowrap;
+        }
+        
+        .footer a {
+            color: #666;
+            text-decoration: none;
+        }
+        
+        .footer a:hover {
+            color: var(--theme);
+        }
+        
+        #app {
+            margin: 0 auto;
+            max-width: 80%;
+            padding: 20px;
+        }
+        
+        ul {
+            padding-inline-start: 18px;
+        }
+        
+        ul li {
+            margin-top: 14px;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .button-container .el-button {
+            margin-top: 5px;
+        }
+        
+        .button-container .split {
+            width: 100%;
+        }
+        
+        .mb-15 {
+            margin-bottom: 15px;
+        }
+        
+        .mt-15 {
+            margin-top: 15px;
+        }
+        
+        .text-input-container textarea {
+            font-family: monospace;
+            width: 100%;
+            min-height: 120px;
+            padding: 10px;
+            border: 1px solid #dcdfe6;
+            border-radius: 4px;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        
+        .text-input-container textarea:focus {
+            outline: none;
+            border-color: var(--theme);
+        }
+        
+        .delimiter-config {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .el-tabs__item i, .el-button i {
+            font-style: normal;
+            margin-right: 5px;
+        }
+        
+        @media screen and (max-width: 825px) {
+            #app {
+                max-width: 95%;
+                font-size: 15px;
+            }
+            
+            .tool-container {
+                max-width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- 输入区域 -->
+        <div class="tool-container">
+            <div class="tool-title">输入因素数据</div>
+            
+            <div class="el-tabs el-tabs--border-card">
+                <div class="el-tabs__header">
+                    <div class="el-tabs__nav-wrap">
+                        <div class="el-tabs__nav-scroll">
+                            <div class="el-tabs__nav">
+                                <div class="el-tabs__item" :class="{ 'is-active': activeTab === 'table' }" @click="activeTab = 'table'">表格输入</div>
+                                <div class="el-tabs__item" :class="{ 'is-active': activeTab === 'text' }" @click="activeTab = 'text'">文字输入</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="el-tabs__content">
+                    <!-- 表格输入 -->
+                    <div v-show="activeTab === 'table'" class="el-tab-pane">
+                        <div class="table-container">
+                            <table>
+                                <tr>
+                                    <td><small class="fixed-label">因素</small><div>因素</div></td>
+                                    <td v-for="(level, lIdx) in levelCount" :key="'header-' + lIdx">
+                                        <span class="el-icon-close" @click="removeLevel" v-if="lIdx > 0"></span>
+                                        水平 {{ lIdx + 1 }}
+                                    </td>
+                                    <td><span class="el-icon-plus" @click="addLevel">+</span></td>
+                                </tr>
+                                <tr v-for="(factor, fIdx) in factors" :key="'factor-' + fIdx">
+                                    <td>
+                                        <small class="fixed-label">
+                                            <span class="el-icon-close" @click="removeFactor(fIdx)" v-if="fIdx > 0">×</span>
+                                            <input type="text" v-model="factor.name" placeholder="（因素名）">
+                                        </small>
+                                        <div><input type="text" v-model="factor.values[0]" placeholder="（值）"></div>
+                                    </td>
+                                    <td v-for="(level, lIdx) in levelCount" :key="'value-' + fIdx + '-' + lIdx">
+                                        <div><input type="text" v-model="factor.values[lIdx]" placeholder="（值）"></div>
+                                    </td>
+                                    <td><span class="el-icon-plus" @click="addFactorAfter(fIdx)">+</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <small class="fixed-label"><span class="el-icon-plus" @click="addFactor">+</span></small>
+                                        <div><span class="el-icon-plus" @click="addFactor">+</span></div>
+                                    </td>
+                                    <td v-for="(level, lIdx) in levelCount" :key="'add-' + lIdx">
+                                        <div><span class="el-icon-plus" @click="addFactor">+</span></div>
+                                    </td>
+                                    <td><span class="el-icon-plus" @click="addFactor">+</span></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- 文字输入 -->
+                    <div v-show="activeTab === 'text'" class="el-tab-pane">
+                        <div class="text-input-container">
+                            <div class="delimiter-config">
+                                <label class="el-checkbox">
+                                    <span class="el-checkbox__input" :class="{ 'is-checked': textInputConfig.includeNames }">
+                                        <span class="el-checkbox__inner"></span>
+                                        <input type="checkbox" v-model="textInputConfig.includeNames" class="el-checkbox__original">
+                                    </span>
+                                    <span class="el-checkbox__label">包含因素名</span>
+                                </label>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <label>分隔符:</label>
+                                    <input type="text" v-model="textInputConfig.delimiter" maxlength="1" style="width: 60px; height: 32px; border: 1px solid #dcdfe6; border-radius: 4px; text-align: center;" placeholder=",">
+                                </div>
+                            </div>
+                            <textarea v-model="textInputConfig.textData" :placeholder="textInputPlaceholder" @input="parseTextInput"></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="button-container">
+                <button type="button" class="el-button el-button--primary" @click="generateTestCases">
+                    <i>▶</i>生成正交用例
+                </button>
+                <button type="button" class="el-button" @click="resetInput">
+                    <i>↻</i>重置输入
+                </button>
+                <div class="split"></div>
+                <button type="button" class="el-button" @click="loadSampleData">
+                    <i>📋</i>导入示例数据
+                </button>
+            </div>
+        </div>
+        
+        <!-- 输出区域 -->
+        <div class="tool-container" v-if="testCases.length > 0" style="display: block;">
+            <div class="tool-title">实验用例</div>
+            
+            <div class="table-container">
+                <table>
+                    <tr>
+                        <td class="fixed-label">用例编号</td>
+                        <td v-for="(factor, idx) in factors" :key="'out-header-' + idx">
+                            {{ factor.name || ('因素' + (idx + 1)) }}
+                        </td>
+                    </tr>
+                    <tr v-for="(testCase, tcIdx) in testCases" :key="'tc-' + tcIdx">
+                        <td class="fixed-label">{{ tcIdx + 1 }}</td>
+                        <td v-for="(factor, fIdx) in factors" :key="'out-value-' + tcIdx + '-' + fIdx">
+                            {{ testCase[fIdx] }}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="button-container">
+                <button type="button" class="el-button el-button--primary" @click="copyToClipboard">
+                    <i>📋</i>复制到剪贴板
+                </button>
+                <button type="button" class="el-button" @click="downloadCSV">
+                    <i>⬇</i>下载 CSV 文件
+                </button>
+            </div>
+        </div>
+        
+        <!-- 说明区域 -->
+        <div class="tool-container">
+            <div class="tool-title">说明</div>
+            <ul>
+                <li>本工具支持单一水平正交表和混合水平正交表。</li>
+                <li>表格超出屏幕宽度可水平滑动（PC端：shift + 滚轮）。</li>
+                <li>有效分隔符：","、" | "、"; "、"\t"（制表符，表示为字母 t）。</li>
+                <li>自动检测文字输入数据的分隔符，无需手动输入。</li>
+                <li>复制到剪贴板的数据可以直接粘贴到 Excel 等表格工具。</li>
+            </ul>
+        </div>
+        
+        <footer class="footer">
+            <div>
+                版权所有 © 2023 chemtools | 
+                <a href="http://chemtools.cn/forum/faq/1" target="_blank">需求收集</a> | 
+                <a href="https://www.chemtools.cn/orthogonal/index.html" target="_blank">原始地址</a>
+            </div>
+        </footer>
+        
+        <!-- 消息提示 -->
+        <div v-if="message.text" class="el-message" :class="'el-message--' + message.type" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999;">
+            <span>{{ message.text }}</span>
+            <span class="el-message__closeBtn" @click="message.text = ''">×</span>
+        </div>
+    </div>
+
+    <script>
+        // 精简版Vue 3 (仅包含必要的响应式功能)
+        function createApp(options) {
+            const { setup } = options;
+            const data = setup();
+            const app = { el: null, mount };
+            
+            function mount(el) {
+                app.el = el;
+                const root = document.querySelector(el);
+                data._el = root;
+                
+                // 初始化refs
+                for (const key in data) {
+                    if (data[key] && data[key].value !== undefined) {
+                        data[key]._key = key;
+                    }
+                }
+                
+                // 处理v-for
+                processDirectives(root, data);
+                
+                // 处理v-if/v-show
+                processConditionals(root, data);
+                
+                // 处理v-model
+                processVModel(root, data);
+                
+                // 处理@click
+                processEvents(root, data);
+                
+                // 处理{{ }}
+                updateExpressions(root, data);
+                
+                return app;
+            }
+            
+            function processDirectives(el, data) {
+                const elements = el.querySelectorAll ? el.querySelectorAll('[v-for]') : [];
+                elements.forEach(e => {
+                    const expr = e.getAttribute('v-for');
+                    const match = expr.match(/^\s*\(?(\w+)[,\s]+(\w+)\)?\s+in\s+(\S+)/);
+                    if (match) {
+                        const [, itemName, indexName, arrName] = match;
+                        const arr = eval(`(${arrName})`, data);
+                        if (Array.isArray(arr)) {
+                            e.removeAttribute('v-for');
+                            const template = e.outerHTML;
+                            let html = '';
+                            arr.forEach((item, i) => {
+                                let row = template;
+                                const itemData = { ...data, [itemName]: { value: item, _key: itemName }, [indexName]: { value: i, _key: indexName } };
+                                row = row.replace(new RegExp(`\\{${itemName}\\}`, 'g'), item);
+                                row = row.replace(new RegExp(`\\{${indexName}\\}`, 'g'), i);
+                                html += row;
+                            });
+                            e.outerHTML = html;
+                        }
+                    }
+                });
+                
+                // 处理v-for在元素属性上
+                const allElements = el.querySelectorAll ? el.querySelectorAll('*') : [];
+                allElements.forEach(e => {
+                    const parent = e.parentElement;
+                    if (parent && parent.hasAttribute && parent.getAttribute('v-for')) {
+                        const pFor = parent.getAttribute('v-for');
+                        const match = pFor.match(/^\s*\(?(\w+)[,\s]+(\w+)\)?\s+in\s+(\S+)/);
+                        if (match) {
+                            const [, itemName, indexName, arrName] = match;
+                            const arr = eval(`(${arrName})`, data);
+                            if (Array.isArray(arr)) {
+                                const key = e.getAttribute(`:key`) || i;
+                                const idx = parseInt(e.getAttribute('data-idx') || '0');
+                                const item = arr[idx];
+                                if (item !== undefined) {
+                                    e.innerHTML = e.innerHTML.replace(new RegExp(`\\{${itemName}\\}`, 'g'), item);
+                                    e.innerHTML = e.innerHTML.replace(new RegExp(`\\{` + indexName + `\\}`, 'g'), idx);
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function processConditionals(el, data) {
+                const elements = el.querySelectorAll ? el.querySelectorAll('[v-if]') : [];
+                elements.forEach(e => {
+                    const expr = e.getAttribute('v-if');
+                    const result = eval(`(${expr})`, data);
+                    if (!result) {
+                        e.style.display = 'none';
+                    }
+                    e.removeAttribute('v-if');
+                });
+                
+                const showElements = el.querySelectorAll ? el.querySelectorAll('[v-show]') : [];
+                showElements.forEach(e => {
+                    const expr = e.getAttribute('v-show');
+                    const result = eval(`(${expr})`, data);
+                    e.style.display = result ? '' : 'none';
+                });
+            }
+            
+            function processVModel(el, data) {
+                const inputs = el.querySelectorAll ? el.querySelectorAll('[v-model]') : [];
+                inputs.forEach(input => {
+                    const expr = input.getAttribute('v-model');
+                    input.addEventListener('input', e => {
+                        const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+                        const ref = data[expr];
+                        if (ref && ref.value !== undefined) {
+                            ref.value = value;
+                            updateExpressions(data._el, data);
+                        }
+                    });
+                    input.addEventListener('change', e => {
+                        const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+                        const ref = data[expr];
+                        if (ref && ref.value !== undefined) {
+                            ref.value = value;
+                            updateExpressions(data._el, data);
+                        }
+                    });
+                });
+            }
+            
+            function processEvents(el, data) {
+                const elements = el.querySelectorAll ? el.querySelectorAll('[onclick], [ @click]') : [];
+                elements.forEach(e => {
+                    const handlers = e.getAttribute('@click') || e.getAttribute('onclick');
+                    if (handlers) {
+                        const methodName = handlers.trim();
+                        e.addEventListener('click', e => {
+                            if (typeof data[methodName] === 'function') {
+                                data[methodName]();
+                                setTimeout(() => updateExpressions(data._el, data), 0);
+                            }
+                        });
+                        e.removeAttribute('@click');
+                        e.removeAttribute('onclick');
+                    }
+                });
+            }
+            
+            function updateExpressions(el, data) {
+                if (!el) return;
+                
+                // 更新文本内容
+                const textNodes = [];
+                const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+                while (walker.nextNode()) {
+                    const node = walker.currentNode;
+                    if (node.nodeValue && node.nodeValue.includes('{{')) {
+                        textNodes.push(node);
+                    }
+                }
+                
+                textNodes.forEach(node => {
+                    let text = node.nodeValue;
+                    const matches = text.match(/\\{\\{([^}]+)\\}\\}/g);
+                    if (matches) {
+                        matches.forEach(match => {
+                            const expr = match.replace(/\\{\\{|\\}\\} /g, '');
+                            try {
+                                const value = eval(`(${expr})`, data);
+                                if (value !== undefined && value !== null) {
+                                    text = text.replace(match, value);
+                                }
+                            } catch (e) {}
+                        });
+                        node.nodeValue = text;
+                    }
+                });
+                
+                // 更新class
+                const classElements = el.querySelectorAll ? el.querySelectorAll('[class*="{{"]') : [];
+                classElements.forEach(e => {
+                    const className = e.getAttribute('class');
+                    const matches = className.match(/\\{\\{([^}]+)\\}\\}/g);
+                    if (matches) {
+                        let newClass = className;
+                        matches.forEach(match => {
+                            const expr = match.replace(/\\{\\{|\\}\\} /g, '');
+                            try {
+                                const value = eval(`(${expr})`, data);
+                                if (value !== undefined) {
+                                    newClass = newClass.replace(match, value);
+                                }
+                            } catch (e) {}
+                        });
+                        e.setAttribute('class', newClass);
+                    }
+                });
+            }
+            
+            return app;
+        }
+        
+        // 响应式引用
+        function ref(initial) {
+            return { value: initial, _isRef: true };
+        }
+        
+        function computed(fn) {
+            return { value: fn(), _isComputed: true, _fn: fn };
+        }
+        
+        // 标准正交表库
+        const orthogonalTables = {
+            '2^3': { n: 4, k: 3, t: 2, values: [[1,1,1],[1,2,2],[2,1,2],[2,2,1]] },
+            '2^4': { n: 8, k: 4, t: 2, values: [[1,1,1,1],[1,1,2,2],[1,2,1,2],[1,2,2,1],[2,1,1,2],[2,1,2,1],[2,2,1,1],[2,2,2,2]] },
+            '2^5': { n: 8, k: 5, t: 2, values: [[1,1,1,1,1],[1,1,2,2,2],[1,2,1,1,2],[1,2,2,2,1],[2,1,1,2,1],[2,1,2,1,2],[2,2,1,2,2],[2,2,2,1,1]] },
+            '2^6': { n: 8, k: 6, t: 2, values: [[1,1,1,1,1,1],[1,1,2,2,2,2],[1,2,1,1,2,2],[1,2,2,2,1,1],[2,1,1,2,1,2],[2,1,2,1,2,1],[2,2,1,2,2,1],[2,2,2,1,1,2]] },
+            '2^7': { n: 8, k: 7, t: 2, values: [[1,1,1,1,1,1,1],[1,1,2,2,2,2,2],[1,2,1,1,2,2,2],[1,2,2,2,1,1,2],[2,1,1,2,1,2,2],[2,1,2,1,2,1,2],[2,2,1,2,2,1,1],[2,2,2,1,1,2,1]] },
+            '3^4': { n: 9, k: 4, t: 3, values: [[1,1,1,1],[1,2,2,2],[1,3,3,3],[2,1,2,3],[2,2,3,1],[2,3,1,2],[3,1,3,2],[3,2,1,3],[3,3,2,1]] },
+            '3^3': { n: 9, k: 3, t: 3, values: [[1,1,1],[1,2,2],[1,3,3],[2,1,2],[2,2,3],[2,3,1],[3,1,3],[3,2,1],[3,3,2]] },
+            '4^5': { n: 16, k: 5, t: 4, values: [
+                [1,1,1,1,1],[1,2,2,2,2],[1,3,3,3,3],[1,4,4,4,4],
+                [2,1,2,3,4],[2,2,1,4,3],[2,3,4,1,2],[2,4,3,2,1],
+                [3,1,3,4,2],[3,2,4,3,1],[3,3,1,2,4],[3,4,2,1,3],
+                [4,1,4,2,3],[4,2,3,1,4],[4,3,2,4,1],[4,4,1,3,2]
+            ] },
+            '4^4': { n: 16, k: 4, t: 4, values: [
+                [1,1,1,1],[1,2,2,2],[1,3,3,3],[1,4,4,4],
+                [2,1,2,3],[2,2,1,4],[2,3,4,1],[2,4,3,2],
+                [3,1,3,4],[3,2,4,3],[3,3,1,2],[3,4,2,1],
+                [4,1,4,2],[4,2,3,1],[4,3,2,4],[4,4,1,3]
+            ] },
+            '4^3': { n: 16, k: 3, t: 4, values: [
+                [1,1,1],[1,2,2],[1,3,3],[1,4,4],
+                [2,1,2],[2,2,3],[2,3,4],[2,4,1],
+                [3,1,3],[3,2,4],[3,3,1],[3,4,2],
+                [4,1,4],[4,2,1],[4,3,2],[4,4,3]
+            ] },
+            '5^6': { n: 25, k: 6, t: 5, values: [
+                [1,1,1,1,1,1],[1,2,3,4,5,5],[1,3,5,2,4,4],[1,4,2,5,3,3],[1,5,4,3,2,2],
+                [2,1,2,3,4,5],[2,2,1,5,3,4],[2,3,4,1,5,3],[2,4,5,4,1,2],[2,5,3,2,4,1],
+                [3,1,3,5,2,4],[3,2,5,4,1,3],[3,3,1,3,4,2],[3,4,2,2,5,1],[3,5,4,1,3,5],
+                [4,1,4,2,5,3],[4,2,3,1,4,5],[4,3,2,5,1,4],[4,4,1,4,3,3],[4,5,5,3,2,2],
+                [5,1,5,4,3,2],[5,2,4,3,5,1],[5,3,2,1,4,5],[5,4,1,2,3,4],[5,5,3,5,1,3]
+            ] },
+            '5^5': { n: 25, k: 5, t: 5, values: [
+                [1,1,1,1,1],[1,2,3,4,5],[1,3,5,2,4],[1,4,2,5,3],[1,5,4,3,2],
+                [2,1,2,3,4],[2,2,4,5,1],[2,3,1,2,5],[2,4,5,1,3],[2,5,3,4,2],
+                [3,1,3,5,2],[3,2,5,1,4],[3,3,2,4,1],[3,4,1,3,5],[3,5,4,2,3],
+                [4,1,4,2,5],[4,2,1,3,4],[4,3,5,4,2],[4,4,2,1,3],[4,5,3,5,1],
+                [5,1,5,3,4],[5,2,2,1,3],[5,3,4,5,2],[5,4,3,2,1],[5,5,1,4,5]
+            ] },
+            '5^4': { n: 25, k: 4, t: 5, values: [
+                [1,1,1,1],[1,2,3,4],[1,3,5,2],[1,4,2,5],[1,5,4,3],
+                [2,1,2,3],[2,2,4,5],[2,3,1,4],[2,4,5,2],[2,5,3,1],
+                [3,1,3,5],[3,2,5,1],[3,3,2,4],[3,4,1,3],[3,5,4,2],
+                [4,1,4,2],[4,2,1,3],[4,3,3,5],[4,4,2,1],[4,5,5,4],
+                [5,1,5,4],[5,2,3,2],[5,3,4,1],[5,4,3,5],[5,5,1,3]
+            ] },
+            '5^3': { n: 25, k: 3, t: 5, values: [
+                [1,1,1],[1,2,3],[1,3,5],[1,4,2],[1,5,4],
+                [2,1,2],[2,2,4],[2,3,1],[2,4,5],[2,5,3],
+                [3,1,3],[3,2,5],[3,3,2],[3,4,4],[3,5,1],
+                [4,1,4],[4,2,1],[4,3,3],[4,4,2],[4,5,5],
+                [5,1,5],[5,2,2],[5,3,4],[5,4,1],[5,5,3]
+            ] }
+        };
+        
+        // 消息提示
+        function showMessage(text, type = 'info') {
+            appData.message.text = text;
+            appData.message.type = type;
+            setTimeout(() => {
+                appData.message.text = '';
+            }, 3000);
+        }
+        
+        // 全局应用数据
+        const appData = {
+            activeTab: ref('table'),
+            levelCount: ref(2),
+            factors: ref([
+                { name: ref(''), values: ref([ref(''), ref('')]) },
+                { name: ref(''), values: ref([ref(''), ref('')]) }
+            ]),
+            testCases: ref([]),
+            textInputConfig: ref({
+                includeNames: ref(true),
+                delimiter: ref(','),
+                textData: ref('')
+            }),
+            message: ref({ text: '', type: 'info' })
+        };
+        
+        // 计算属性
+        const textInputPlaceholder = computed(() => {
+            const inc = appData.textInputConfig.value.includeNames.value;
+            const ex1 = inc 
+                ? '因素A,值1,值2,值3\n因素B,值1,值2,值3' 
+                : '值1,值2,值3\n值1,值2,值3';
+            return `示例：\n${ex1}\n\n（使用 ; 分隔不同的因素）`;
+        });
+        
+        // 获取实际值
+        function getValue(ref) {
+            return ref && ref.value !== undefined ? ref.value : ref;
+        }
+        
+        function getFactors() {
+            return appData.factors.value.map(f => ({
+                name: getValue(f.name),
+                values: f.values.map(v => getValue(v))
+            }));
+        }
+        
+        // 添加因素
+        function addFactor() {
+            const newFactor = {
+                name: ref(''),
+                values: ref(Array(appData.levelCount.value).fill('').map(() => ref('')))
+            };
+            appData.factors.value.push(newFactor);
+        }
+        
+        function addFactorAfter(idx) {
+            const newFactor = {
+                name: ref(''),
+                values: ref(Array(appData.levelCount.value).fill('').map(() => ref('')))
+            };
+            appData.factors.value.splice(idx + 1, 0, newFactor);
+        }
+        
+        function removeFactor(idx) {
+            if (appData.factors.value.length > 1) {
+                appData.factors.value.splice(idx, 1);
+            }
+        }
+        
+        function addLevel() {
+            appData.levelCount.value++;
+            appData.factors.value.forEach(f => {
+                f.values.value.push(ref(''));
+            });
+        }
+        
+        function removeLevel() {
+            if (appData.levelCount.value > 1) {
+                appData.levelCount.value--;
+                appData.factors.value.forEach(f => {
+                    f.values.value.pop();
+                });
+            }
+        }
+        
+        function parseTextInput() {
+            const text = appData.textInputConfig.value.textData.value.trim();
+            if (!text) {
+                resetInput();
+                return;
+            }
+            
+            const delimiters = [',', '|', ';', '\t'];
+            let detectedDelimiter = ',';
+            let maxCount = 0;
+            
+            delimiters.forEach(d => {
+                const lines = text.split('\n');
+                const counts = lines.map(l => l.split(d).length);
+                const avgCount = counts.reduce((a, b) => a + b, 0) / counts.length;
+                if (counts.every(c => c === counts[0]) && counts[0] > maxCount) {
+                    maxCount = counts[0];
+                    detectedDelimiter = d;
+                }
+            });
+            
+            const delimiter = appData.textInputConfig.value.delimiter.value || detectedDelimiter;
+            const lines = text.split('\n').filter(l => l.trim());
+            const newFactors = [];
+            
+            lines.forEach(line => {
+                const parts = line.split(delimiter).map(p => p.trim()).filter(p => p);
+                if (parts.length > 0) {
+                    if (appData.textInputConfig.value.includeNames.value) {
+                        newFactors.push({
+                            name: ref(parts[0]),
+                            values: ref(parts.slice(1).map(p => ref(p)))
+                        });
+                    } else {
+                        newFactors.push({
+                            name: ref(''),
+                            values: ref(parts.map(p => ref(p)))
+                        });
+                    }
+                }
+            });
+            
+            if (newFactors.length > 0) {
+                const maxLevels = Math.max(...newFactors.map(f => f.values.value.length));
+                appData.levelCount.value = maxLevels;
+                
+                newFactors.forEach(f => {
+                    while (f.values.value.length < maxLevels) {
+                        f.values.value.push(ref(''));
+                    }
+                });
+                
+                appData.factors.value = newFactors;
+            }
+        }
+        
+        function resetInput() {
+            appData.factors.value = [
+                { name: ref(''), values: ref([ref(''), ref('')]) },
+                { name: ref(''), values: ref([ref(''), ref('')]) }
+            ];
+            appData.levelCount.value = 2;
+            appData.testCases.value = [];
+            appData.textInputConfig.value.includeNames.value = true;
+            appData.textInputConfig.value.delimiter.value = ',';
+            appData.textInputConfig.value.textData.value = '';
+            appData.activeTab.value = 'table';
+        }
+        
+        function loadSampleData() {
+            appData.factors.value = [
+                { name: ref('品牌'), values: ref(['华硕', '联想', '戴尔', '惠普'].map(p => ref(p))) },
+                { name: ref('CPU'), values: ref(['i5', 'i7', '锐龙5'].map(p => ref(p))) },
+                { name: ref('内存'), values: ref(['8G', '16G', '32G'].map(p => ref(p))) },
+                { name: ref('硬盘'), values: ref(['256G SSD', '512G SSD', '1T SSD'].map(p => ref(p))) }
+            ];
+            appData.levelCount.value = 4;
+            appData.testCases.value = [];
+            appData.activeTab.value = 'table';
+        }
+        
+        function findOrthogonalTable(factorLevels) {
+            const k = factorLevels.length;
+            const t = Math.max(...factorLevels);
+            const key = `${t}^${k}`;
+            if (orthogonalTables[key]) return orthogonalTables[key];
+            
+            for (const [tableKey, table] of Object.entries(orthogonalTables)) {
+                if (table.k >= k && table.t === t) {
+                    if (factorLevels.every(l => l <= t)) return table;
+                }
+            }
+            
+            if (k === 3 && t === 4) return orthogonalTables['4^3'];
+            if (k === 4 && t === 3) return orthogonalTables['3^4'];
+            
+            return null;
+        }
+        
+        function generateTestCases() {
+            const validFactors = getFactors().filter(f => 
+                f.values.some(v => v && v.trim())
+            );
+            
+            if (validFactors.length === 0) {
+                showMessage('请至少输入一个因素及其值', 'warning');
+                return;
+            }
+            
+            const factorLevels = validFactors.map(f => {
+                const validValues = f.values.filter(v => v && v.trim());
+                return Math.max(2, validValues.length);
+            });
+            
+            const table = findOrthogonalTable(factorLevels);
+            
+            if (!table) {
+                showMessage('未找到匹配的正交表，请调整因素数量或水平数', 'error');
+                return;
+            }
+            
+            const cases = [];
+            
+            for (let i = 0; i < table.n; i++) {
+                const testCase = [];
+                for (let j = 0; j < validFactors.length; j++) {
+                    const level = table.values[i][j];
+                    const values = validFactors[j].values.filter(v => v && v.trim());
+                    if (level <= values.length) {
+                        testCase.push(values[level - 1] || values[0] || '');
+                    } else {
+                        testCase.push(values[0] || '');
+                    }
+                }
+                cases.push(testCase);
+            }
+            
+            // 同步回factors
+            appData.testCases.value = cases;
+            appData.factors.value = validFactors.map(f => ({
+                name: ref(f.name),
+                values: ref(f.values.map(v => ref(v)))
+            }));
+            
+            showMessage(`生成了 ${cases.length} 条测试用例`, 'success');
+        }
+        
+        async function copyToClipboard() {
+            if (appData.testCases.value.length === 0) {
+                showMessage('没有可复制的内容', 'warning');
+                return;
+            }
+            
+            const factors = getFactors();
+            const headers = factors.map(f => f.name || ('因素' + (factors.indexOf(f) + 1)));
+            const rows = appData.testCases.value.map(tc => tc.join('\t'));
+            const text = [headers.join('\t'), ...rows].join('\n');
+            
+            try {
+                await navigator.clipboard.writeText(text);
+                showMessage('已复制到剪贴板', 'success');
+            } catch (err) {
+                showMessage('复制失败，请手动复制', 'error');
+            }
+        }
+        
+        function downloadCSV() {
+            if (appData.testCases.value.length === 0) {
+                showMessage('没有可下载的内容', 'warning');
+                return;
+            }
+            
+            const factors = getFactors();
+            const headers = factors.map(f => f.name || ('因素' + (factors.indexOf(f) + 1)));
+            const rows = appData.testCases.value.map(tc => tc.map(v => `"${v}"`).join(','));
+            const csv = ['"' + headers.join('","') + '"', ...rows].join('\n');
+            
+            const BOM = '\uFEFF';
+            const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `正交测试用例_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            showMessage('CSV文件已开始下载', 'success');
+        }
+        
+        // 初始化应用
+        document.addEventListener('DOMContentLoaded', function() {
+            // 处理v-for指令 - 生成表格行
+            function renderTable() {
+                const tableInputs = document.querySelectorAll('.table-container table');
+                tableInputs.forEach(table => {
+                    if (table.closest('.tool-container') && table.querySelector('[v-for]')) {
+                        // 跳过已处理的
+                    }
+                });
+            }
+            
+            // 更新所有插值表达式
+            function updateAll() {
+                // 更新文本
+                document.querySelectorAll('#app').forEach(el => {
+                    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
+                    const nodes = [];
+                    while (walker.nextNode()) {
+                        if (walker.currentNode.nodeValue && walker.currentNode.nodeValue.includes('{{')) {
+                            nodes.push(walker.currentNode);
+                        }
+                    }
+                    nodes.forEach(node => {
+                        let text = node.nodeValue;
+                        const matches = text.match(/\{\{([^}]+)\}\}/g);
+                        if (matches) {
+                            matches.forEach(match => {
+                                const expr = match.replace(/\{\{|\}\}/g, '');
+                                try {
+                                    let value;
+                                    if (expr.includes('+ 1')) {
+                                        const varMatch = expr.match(/(\w+)\s*\+\s*1/);
+                                        if (varMatch) {
+                                            const varName = varMatch[1];
+                                            const factors = getFactors();
+                                            const idx = factors.indexOf(factors.find(f => f.name === varName));
+                                            value = (idx >= 0 ? idx + 1 : 1);
+                                        }
+                                    } else if (expr.startsWith("'") || expr.startsWith('"')) {
+                                        value = eval(expr);
+                                    } else {
+                                        value = eval(expr);
+                                    }
+                                    if (value !== undefined && value !== null) {
+                                        text = text.replace(match, value);
+                                    }
+                                } catch (e) {}
+                            });
+                            node.nodeValue = text;
+                        }
+                    });
+                });
+            }
+            
+            // 初始化渲染
+            setTimeout(renderTable, 100);
+            setTimeout(updateAll, 200);
+        });
+        
+        // 挂载应用
+        const app = createApp({
+            setup() {
+                return {
+                    activeTab: appData.activeTab,
+                    levelCount: appData.levelCount,
+                    factors: appData.factors,
+                    testCases: appData.testCases,
+                    textInputConfig: appData.textInputConfig,
+                    textInputPlaceholder: textInputPlaceholder,
+                    message: appData.message,
+                    addFactor,
+                    addFactorAfter,
+                    removeFactor,
+                    addLevel,
+                    removeLevel,
+                    parseTextInput,
+                    resetInput,
+                    loadSampleData,
+                    generateTestCases,
+                    copyToClipboard,
+                    downloadCSV
+                };
+            }
+        });
+        
+        // 使用简化渲染
+        document.getElementById('app').innerHTML = `
+            <div class="tool-container">
+                <div class="tool-title">输入因素数据</div>
+                
+                <div class="el-tabs el-tabs--border-card">
+                    <div class="el-tabs__header">
+                        <div class="el-tabs__nav-wrap">
+                            <div class="el-tabs__nav-scroll">
+                                <div class="el-tabs__nav">
+                                    <div class="el-tabs__item" onclick="switchTab('table')" id="tab-table">表格输入</div>
+                                    <div class="el-tabs__item" onclick="switchTab('text')" id="tab-text">文字输入</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="el-tabs__content">
+                        <div id="pane-table" class="el-tab-pane">
+                            <div class="table-container" id="input-table"></div>
+                        </div>
+                        <div id="pane-text" class="el-tab-pane" style="display:none;">
+                            <div class="text-input-container">
+                                <div class="delimiter-config">
+                                    <label class="el-checkbox">
+                                        <span class="el-checkbox__input" id="checkbox-wrapper">
+                                            <span class="el-checkbox__inner"></span>
+                                            <input type="checkbox" id="include-names-check" class="el-checkbox__original">
+                                        </span>
+                                        <span class="el-checkbox__label">包含因素名</span>
+                                    </label>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <label>分隔符:</label>
+                                        <input type="text" id="delimiter-input" maxlength="1" style="width: 60px; height: 32px; border: 1px solid #dcdfe6; border-radius: 4px; text-align: center;" placeholder=",">
+                                    </div>
+                                </div>
+                                <textarea id="text-data-input" placeholder="示例：
+因素A,值1,值2,值3
+因素B,值1,值2,值3
+
+（使用 ; 分隔不同的因素）"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="button-container">
+                    <button type="button" class="el-button el-button--primary" onclick="generateTestCases()">
+                        <i>▶</i>生成正交用例
+                    </button>
+                    <button type="button" class="el-button" onclick="resetInput()">
+                        <i>↻</i>重置输入
+                    </button>
+                    <div class="split"></div>
+                    <button type="button" class="el-button" onclick="loadSampleData()">
+                        <i>📋</i>导入示例数据
+                    </button>
+                </div>
+            </div>
+            
+            <div class="tool-container" id="output-container" style="display:none;">
+                <div class="tool-title">实验用例</div>
+                <div class="table-container" id="output-table"></div>
+                <div class="button-container">
+                    <button type="button" class="el-button el-button--primary" onclick="copyToClipboard()">
+                        <i>📋</i>复制到剪贴板
+                    </button>
+                    <button type="button" class="el-button" onclick="downloadCSV()">
+                        <i>⬇</i>下载 CSV 文件
+                    </button>
+                </div>
+            </div>
+            
+            <div class="tool-container">
+                <div class="tool-title">说明</div>
+                <ul>
+                    <li>本工具支持单一水平正交表和混合水平正交表。</li>
+                    <li>表格超出屏幕宽度可水平滑动（PC端：shift + 滚轮）。</li>
+                    <li>有效分隔符：","、" | "、"; "、"\t"（制表符，表示为字母 t）。</li>
+                    <li>自动检测文字输入数据的分隔符，无需手动输入。</li>
+                    <li>复制到剪贴板的数据可以直接粘贴到 Excel 等表格工具。</li>
+                </ul>
+            </div>
+            
+            <footer class="footer">
+                <div>
+                    版权所有 © 2023 chemtools | 
+                    <a href="http://chemtools.cn/forum/faq/1" target="_blank">需求收集</a> | 
+                    <a href="https://www.chemtools.cn/orthogonal/index.html" target="_blank">原始地址</a>
+                </div>
+            </footer>
+            
+            <div id="message-box" class="el-message" style="display:none;">
+                <span id="message-text"></span>
+                <span class="el-message__closeBtn" onclick="hideMessage()">×</span>
+            </div>
+        `;
+        
+        // 应用状态
+        const state = {
+            activeTab: 'table',
+            levelCount: 2,
+            factors: [
+                { name: '', values: ['', ''] },
+                { name: '', values: ['', ''] }
+            ],
+            testCases: [],
+            includeNames: true,
+            delimiter: ',',
+            textData: ''
+        };
+        
+        // 渲染输入表格
+        function renderInputTable() {
+            const container = document.getElementById('input-table');
+            if (!container) return;
+            
+            let html = '<table>';
+            
+            // 表头行
+            html += '<tr><td><small class="fixed-label">因素</small><div>因素</div></td>';
+            for (let l = 0; l < state.levelCount; l++) {
+                html += `<td><span class="el-icon-close" onclick="removeLevel()">×</span> 水平 ${l + 1} </td>`;
+            }
+            html += '<td><span class="el-icon-plus" onclick="addLevel()">+</span></td></tr>';
+            
+            // 因素行
+            state.factors.forEach((factor, fIdx) => {
+                html += `<tr>`;
+                html += `<td><small class="fixed-label"><span class="el-icon-close" onclick="removeFactor(${fIdx})">×</span><input type="text" value="${factor.name}" placeholder="（因素名）" onchange="updateFactorName(${fIdx}, this.value)"></small><div><input type="text" value="${factor.values[0] || ''}" placeholder="（值）" onchange="updateFactorValue(${fIdx}, 0, this.value)"></div></td>`;
+                for (let l = 0; l < state.levelCount; l++) {
+                    html += `<td><div><input type="text" value="${factor.values[l] || ''}" placeholder="（值）" onchange="updateFactorValue(${fIdx}, ${l}, this.value)"></div></td>`;
+                }
+                html += `<td><span class="el-icon-plus" onclick="addFactorAfter(${fIdx})">+</span></td>`;
+                html += `</tr>`;
+            });
+            
+            // 添加行
+            html += '<tr><td><small class="fixed-label"><span class="el-icon-plus" onclick="addFactor()">+</span></small><div><span class="el-icon-plus" onclick="addFactor()">+</span></div></td>';
+            for (let l = 0; l < state.levelCount; l++) {
+                html += `<td><div><span class="el-icon-plus" onclick="addFactor()">+</span></div></td>`;
+            }
+            html += '<td><span class="el-icon-plus" onclick="addFactor()">+</span></td></tr>';
+            
+            html += '</table>';
+            container.innerHTML = html;
+        }
+        
+        // 渲染输出表格
+        function renderOutputTable() {
+            const container = document.getElementById('output-table');
+            const outputContainer = document.getElementById('output-container');
+            if (!container) return;
+            
+            if (state.testCases.length === 0) {
+                outputContainer.style.display = 'none';
+                return;
+            }
+            
+            outputContainer.style.display = 'block';
+            
+            let html = '<table>';
+            
+            // 表头
+            html += '<tr><td class="fixed-label">用例编号</td>';
+            state.factors.forEach((factor, idx) => {
+                html += `<td>${factor.name || ('因素' + (idx + 1))}</td>`;
+            });
+            html += '</tr>';
+            
+            // 数据行
+            state.testCases.forEach((tc, tcIdx) => {
+                html += `<tr><td class="fixed-label">${tcIdx + 1}</td>`;
+                tc.forEach((val, fIdx) => {
+                    html += `<td>${val}</td>`;
+                });
+                html += '</tr>';
+            });
+            
+            html += '</table>';
+            container.innerHTML = html;
+        }
+        
+        // 更新标签页
+        function switchTab(tab) {
+            state.activeTab = tab;
+            document.getElementById('tab-table').classList.toggle('is-active', tab === 'table');
+            document.getElementById('tab-text').classList.toggle('is-active', tab === 'text');
+            document.getElementById('pane-table').style.display = tab === 'table' ? '' : 'none';
+            document.getElementById('pane-text').style.display = tab === 'text' ? '' : 'none';
+        }
+        
+        // 消息提示
+        function showMessage(text, type) {
+            const box = document.getElementById('message-box');
+            const textEl = document.getElementById('message-text');
+            textEl.textContent = text;
+            box.className = 'el-message el-message--' + type;
+            box.style.display = 'block';
+            box.style.left = '50%';
+            box.style.top = '20px';
+            box.style.transform = 'translateX(-50%)';
+            box.style.position = 'fixed';
+            box.style.zIndex = '9999';
+            setTimeout(hideMessage, 3000);
+        }
+        
+        function hideMessage() {
+            document.getElementById('message-box').style.display = 'none';
+        }
+        
+        // 数据操作
+        function addFactor() {
+            state.factors.push({
+                name: '',
+                values: Array(state.levelCount).fill('')
+            });
+            renderInputTable();
+        }
+        
+        function addFactorAfter(idx) {
+            state.factors.splice(idx + 1, 0, {
+                name: '',
+                values: Array(state.levelCount).fill('')
+            });
+            renderInputTable();
+        }
+        
+        function removeFactor(idx) {
+            if (state.factors.length > 1) {
+                state.factors.splice(idx, 1);
+                renderInputTable();
+            }
+        }
+        
+        function addLevel() {
+            state.levelCount++;
+            state.factors.forEach(f => f.values.push(''));
+            renderInputTable();
+        }
+        
+        function removeLevel() {
+            if (state.levelCount > 1) {
+                state.levelCount--;
+                state.factors.forEach(f => f.values.pop());
+                renderInputTable();
+            }
+        }
+        
+        function updateFactorName(idx, value) {
+            state.factors[idx].name = value;
+        }
+        
+        function updateFactorValue(fIdx, lIdx, value) {
+            state.factors[fIdx].values[lIdx] = value;
+        }
+        
+        function resetInput() {
+            state.factors = [
+                { name: '', values: ['', ''] },
+                { name: '', values: ['', ''] }
+            ];
+            state.levelCount = 2;
+            state.testCases = [];
+            state.includeNames = true;
+            state.delimiter = ',';
+            state.textData = '';
+            renderInputTable();
+            renderOutputTable();
+            switchTab('table');
+            document.getElementById('include-names-check').checked = true;
+            document.getElementById('delimiter-input').value = ',';
+            document.getElementById('text-data-input').value = '';
+        }
+        
+        function loadSampleData() {
+            state.factors = [
+                { name: '品牌', values: ['华硕', '联想', '戴尔', '惠普'] },
+                { name: 'CPU', values: ['i5', 'i7', '锐龙5'] },
+                { name: '内存', values: ['8G', '16G', '32G'] },
+                { name: '硬盘', values: ['256G SSD', '512G SSD', '1T SSD'] }
+            ];
+            state.levelCount = 4;
+            state.testCases = [];
+            renderInputTable();
+            renderOutputTable();
+            switchTab('table');
+        }
+        
+        function generateTestCases() {
+            const validFactors = state.factors.filter(f => 
+                f.values.some(v => v && v.trim())
+            );
+            
+            if (validFactors.length === 0) {
+                showMessage('请至少输入一个因素及其值', 'warning');
+                return;
+            }
+            
+            const factorLevels = validFactors.map(f => {
+                const validValues = f.values.filter(v => v && v.trim());
+                return Math.max(2, validValues.length);
+            });
+            
+            const table = findOrthogonalTable(factorLevels);
+            
+            if (!table) {
+                showMessage('未找到匹配的正交表，请调整因素数量或水平数', 'error');
+                return;
+            }
+            
+            const cases = [];
+            for (let i = 0; i < table.n; i++) {
+                const testCase = [];
+                for (let j = 0; j < validFactors.length; j++) {
+                    const level = table.values[i][j];
+                    const values = validFactors[j].values.filter(v => v && v.trim());
+                    if (level <= values.length) {
+                        testCase.push(values[level - 1] || values[0] || '');
+                    } else {
+                        testCase.push(values[0] || '');
+                    }
+                }
+                cases.push(testCase);
+            }
+            
+            state.factors = validFactors;
+            state.testCases = cases;
+            renderInputTable();
+            renderOutputTable();
+            showMessage('生成了 ' + cases.length + ' 条测试用例', 'success');
+        }
+        
+        async function copyToClipboard() {
+            if (state.testCases.length === 0) {
+                showMessage('没有可复制的内容', 'warning');
+                return;
+            }
+            
+            const headers = state.factors.map((f, idx) => f.name || ('因素' + (idx + 1)));
+            const rows = state.testCases.map(tc => tc.join('\t'));
+            const text = [headers.join('\t'), ...rows].join('\n');
+            
+            try {
+                await navigator.clipboard.writeText(text);
+                showMessage('已复制到剪贴板', 'success');
+            } catch (err) {
+                showMessage('复制失败，请手动复制', 'error');
+            }
+        }
+        
+        function downloadCSV() {
+            if (state.testCases.length === 0) {
+                showMessage('没有可下载的内容', 'warning');
+                return;
+            }
+            
+            const headers = state.factors.map((f, idx) => f.name || ('因素' + (idx + 1)));
+            const rows = state.testCases.map(tc => tc.map(v => '"' + v + '"').join(','));
+            const csv = ['"' + headers.join('","') + '"', ...rows].join('\n');
+            
+            const BOM = '\uFEFF';
+            const blob = new Blob([BOM + csv], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = '正交测试用例_' + new Date().toISOString().slice(0,10) + '.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            
+            showMessage('CSV文件已开始下载', 'success');
+        }
+        
+        // 文字输入处理
+        document.getElementById('include-names-check').addEventListener('change', function() {
+            state.includeNames = this.checked;
+        });
+        
+        document.getElementById('delimiter-input').addEventListener('input', function() {
+            state.delimiter = this.value;
+        });
+        
+        document.getElementById('text-data-input').addEventListener('input', function() {
+            parseTextInputFromText();
+        });
+        
+        function parseTextInputFromText() {
+            const text = state.textData = document.getElementById('text-data-input').value;
+            const textarea = document.getElementById('text-data-input');
+            
+            if (!text.trim()) {
+                resetInput();
+                return;
+            }
+            
+            const delimiters = [',', '|', ';', '\t'];
+            let detectedDelimiter = ',';
+            let maxCount = 0;
+            
+            delimiters.forEach(d => {
+                const lines = text.split('\n');
+                const counts = lines.map(l => l.split(d).length);
+                const avgCount = counts.reduce((a, b) => a + b, 0) / counts.length;
+                if (counts.every(c => c === counts[0]) && counts[0] > maxCount) {
+                    maxCount = counts[0];
+                    detectedDelimiter = d;
+                }
+            });
+            
+            const delimiter = state.delimiter || detectedDelimiter;
+            const lines = text.split('\n').filter(l => l.trim());
+            const newFactors = [];
+            
+            lines.forEach(line => {
+                const parts = line.split(delimiter).map(p => p.trim()).filter(p => p);
+                if (parts.length > 0) {
+                    if (state.includeNames) {
+                        newFactors.push({
+                            name: parts[0],
+                            values: parts.slice(1)
+                        });
+                    } else {
+                        newFactors.push({
+                            name: '',
+                            values: parts
+                        });
+                    }
+                }
+            });
+            
+            if (newFactors.length > 0) {
+                const maxLevels = Math.max(...newFactors.map(f => f.values.length));
+                state.levelCount = maxLevels;
+                newFactors.forEach(f => {
+                    while (f.values.length < maxLevels) {
+                        f.values.push('');
+                    }
+                });
+                state.factors = newFactors;
+                renderInputTable();
+            }
+        }
+        
+        // 初始化
+        renderInputTable();
+        renderOutputTable();
+        switchTab('table');
+    </script>
+</body>
+</html>
